@@ -102,6 +102,6 @@ a function that will be called when smrun is called. This should be a function h
 
 
 ### See Also ###
-  * [Special Measure](SpecialMeasure.md)
+  * [Special Measure](SpecialMeasure)
 
 ### Bugs/Known Issues ###
