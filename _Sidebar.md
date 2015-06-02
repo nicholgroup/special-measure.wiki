@@ -3,6 +3,7 @@
     * [Installation](Installation)
     * [Function Overview](Overview)
     * [Error Messages](Error Messages)
+    * [ICO](ICO)
   * Structure Reference
     * [Scans](Scans)
     * [smdata](smdata)
