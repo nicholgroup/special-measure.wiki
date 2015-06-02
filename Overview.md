@@ -17,8 +17,9 @@ Special Measure provides a simple frontend for MATLAB's instrument control toolb
 |:----------------------|:------------|
 
 ### Channel Control ###
-| **[smset](smset)** |   Set channel values. |
+| | |
 |:----------------------|:----------------------|
+| **[smset](smset)** |   Set channel values. |
 | **[smget](smget)** |  Read channel values. |
 | **[smprintchannels](smprintchannels)** | Print channel information |
 | **[smprintrange](smprintrange)** |    Print range and rate information |
