@@ -13,13 +13,12 @@ Here is what matlab outputs when you type smscan:
 
 Here we will go through all of these fields and some additional ones too.
 * [Loops](#loops)
-
-*[In Loop Functions](#trigfn)       
-*[disp](#disp)
-*[consts](#consts)
-*[Configfn/Cleanupfn](#configfn)
-*[How to specify in-scan functions](#fcns)
-*[data](#data)
+* [In Loop Functions](#trigfn)       
+* [disp](#disp)
+* [consts](#consts)
+* [Configfn/Cleanupfn](#configfn)
+* [How to specify in-scan functions](#fcns)
+* [data](#data)
 
 <a name="loops"></a>
 # Loops #
