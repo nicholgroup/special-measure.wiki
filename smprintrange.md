@@ -24,5 +24,5 @@ CH   Name               Min         Max  Rate (1/s)      Factor
 ```
 
 ### See Also ###
-  * [smprintchannels](smprintchannels.md)
-  * [smdata](smdata.md)
+  * [smprintchannels](smprintchannels)
+  * [smdata](smdata)
