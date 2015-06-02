@@ -2,8 +2,6 @@
 
 Special Measure provides a simple frontend for MATLAB's instrument control toolbox, allowing users to quickly set up flexible scans through parameter space.
 
-
-
 ---
 
 # Quick Reference #
@@ -45,7 +43,9 @@ Special Measure provides a simple frontend for MATLAB's instrument control toolb
 | **smcheckdata** | Adds empty configch, configfn, chanvals to smdata if they don't exist |
 | **smdispchan**   | Update display of current values |
 | **smsaveinst**   |  Export insts from current rack into separate files after stripping data.inst if present. |
+| **smloadinst**   | Load instrument from file and add to some position in smdata. 
 | **smsavechans**   | Save all channels from smdata to file. |
+| **smloadchans**   | Load list of channels and replace smdata.channels with it. |
 
 ### Instrument Control ###
 | | |
