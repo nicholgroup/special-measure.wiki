@@ -35,6 +35,7 @@ Special Measure provides a simple frontend for MATLAB's instrument control toolb
 | **[smaddchannel](smaddchannel)** | Create a new channel |
 |:------------------------------------|:---------------------|
 | **[sminitdisp](sminitdisp)**     |   Configure  figure 1001 to display current channel values.  To disable this feature, close figure 1001. |
+| **smcheckdata** | Adds empty configch, configfn, chanvals to smdata if they don't exist |
 
 ### Instrument Control ###
 | **[smopen](smopen)**  |   Open instruments. |
