@@ -26,27 +26,31 @@ Special Measure provides a simple frontend for MATLAB's instrument control toolb
 | **[smprintinst](smprintinst)** |    Print instrument information |
 
 ### Scan configuration ###
+| | |
+|:----------------------|:----------------------|
 | **[smdiagpar](smdiagpar)**   | Configure scan rotation. |
-|:--------------------------------|:-------------------------|
 | **[smscanpar](smscanpar)**   | Set scan range and resolution. |
 | **[smalintrafo](smalintrafo)** | Set up a rotated scan.   |
 | **[smprintscan](smprintscan)** | Print scan parameters.   |
 
 ### Setup ###
+| | |
+|:----------------------|:----------------------|
 | **[smaddchannel](smaddchannel)** | Create a new channel |
-|:------------------------------------|:---------------------|
 | **[sminitdisp](sminitdisp)**     |   Configure  figure 1001 to display current channel values.  To disable this feature, close figure 1001. |
 | **smcheckdata** | Adds empty configch, configfn, chanvals to smdata if they don't exist |
 
 ### Instrument Control ###
+| | |
+|:----------------------|:----------------------|
 | **[smopen](smopen)**  |   Open instruments. |
-|:-------------------------|:--------------------|
 | **[smclose](smclose)** | Close instruments.  |
 | **[smprintinst](smprintinst)** |	 Print instrument information |
 
 ### Low-level Instrument I/O ###
+| | |
+|:----------------------|:----------------------|
 | **[smprintf](smprintf)** | Wrapper for fprintf. |
-|:----------------------------|:---------------------|
 | **[smscanf](smscanf)**   | Wrapper for fscanf.  |
 | **[smquery](smquery)**   |  Wrapper for query.  |
 
