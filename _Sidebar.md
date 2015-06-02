@@ -2,7 +2,7 @@
     * [Special Measure](Special Measure)
     * [Installation](Installation)
     * [Function Overview](Overview)
-    * [Error Messages](ErrorMessages)
+    * [Error Messages](Error Messages)
   * Structure Reference
     * [Scans](Scans)
     * [smdata](smdata)
