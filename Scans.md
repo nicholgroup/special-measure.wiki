@@ -12,7 +12,8 @@ Here is what matlab outputs when you type smscan:
 ```
 
 Here we will go through all of these fields and some additional ones too.
-* [Loops](#loops) 
+* [Loops](#loops)
+
 *[In Loop Functions](#trigfn)       
 *[disp](#disp)
 *[consts](#consts)
