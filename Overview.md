@@ -22,6 +22,7 @@ Special Measure provides a simple frontend for MATLAB's instrument control toolb
 | **[smget](smget)** |  Read channel values. |
 | **[smprintchannels](smprintchannels)** | Print channel information |
 | **[smprintrange](smprintrange)** |    Print range and rate information |
+| **[smprintinst](smprintinst)** |    Print instrument information |
 
 ### Scan configuration ###
 | **[smdiagpar](smdiagpar)**   | Configure scan rotation. |
