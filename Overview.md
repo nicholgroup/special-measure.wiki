@@ -49,6 +49,7 @@ Special Measure provides a simple frontend for MATLAB's instrument control toolb
 
 ### Logging ### 
 | **logadd** | Add line to logfile |  
+|:------------------------------------|:---------------------|
 | **logentry** | Add line to logfile with date | 
 | **logsetfile** | Change logfile | 
 
