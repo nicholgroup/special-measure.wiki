@@ -88,10 +88,10 @@ scan.loops(l).trafofn{2}.args = {};
 ```
 assuming "slope" and "offset" exist. However, when trying to retrieve the scan, the values of slope and offset will not be easily accessed. It is often easier to store these in the trafofn.args field.
 
-## prefn ## 
+## prefn
 This is a function that is run before each point of the loop. This might be used, for instance, to start a function that feedbacks on a sensor so that it is centered, or to arm a ADQ for acquisition. This uses the same format as the trigfn and postfn. 
 
-## postfn ## 
+## postfn
 this is a function that is run after each point of the loop. This might be used to start a script to perform nuclear feedback or to check the values of the magnetic field gradient. This uses the same format as the trigfn and prefn. 
 
 <a name="procfn"></a>
