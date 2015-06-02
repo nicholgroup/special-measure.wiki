@@ -45,4 +45,4 @@ For simple examples that can be adapted see for example smcHP1000A.m
 or smctemplate.m, which is intended to be a starting point for writing new drivers.
 
 ### See Also ###
-  * [smdata\_new](smdata_new)
+  * [smdata](smdata)
