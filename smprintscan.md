@@ -25,4 +25,4 @@ Channels read: DAQ1
 ```
 
 ### See Also ###
-  * [scan](scan.md)
+  * [Scans](Scans)
