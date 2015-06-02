@@ -38,11 +38,14 @@ Special Measure provides a simple frontend for MATLAB's instrument control toolb
 
 ### Setup ###
 | | |
-|:----------------------|:----------------------|
+|:----------------------------|:-------------------------------------|
 | **[smaddchannel](smaddchannel)** | Create a new channel |
 | **[sminitdisp](sminitdisp)**     |   Configure  figure 1001 to display current channel values.  To disable this feature, close figure 1001. |
 | **smcheckdata** | Adds empty configch, configfn, chanvals to smdata if they don't exist |
 | **smdispchan**   | Update display of current values |
+| **smsaveinst**   |  Export insts from current rack into separate files after stripping
+% data.inst if present. |
+| **smsavechans**   | Save all channels from smdata to file. |
 
 ### Instrument Control ###
 | | |
