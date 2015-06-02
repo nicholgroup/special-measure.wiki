@@ -22,4 +22,4 @@
       * [smscanpar](smscanpar)
       * [smprintscan](smprintscan)
   * Advanced Topics
-    * [Writing Drivers](WritingDrivers)
+    * [Writing Drivers](Writing Drivers)
