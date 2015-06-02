@@ -93,6 +93,8 @@ smget('4a')
 ans = 
 0.4
 ```
+
+Note that smdata.chanvals is passed to trafofns in smrun, which can help to limit smsets/smgets and thereby simplify them. 
 WARNING: smdata.chanvals should not need to be manually manipulated. Change its entries with extreme caution.
 
 ## smdata.configch ##
