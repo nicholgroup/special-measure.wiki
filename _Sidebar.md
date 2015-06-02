@@ -24,3 +24,4 @@
       * [smprintscan](smprintscan)
   * Advanced Topics
     * [Writing Drivers](Writing Drivers)
+    * [Instrument Control](Instrument Control)
