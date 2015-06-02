@@ -47,9 +47,10 @@ Special Measure provides a simple frontend for MATLAB's instrument control toolb
 | **[smscanf](smscanf)**   | Wrapper for fscanf.  |
 | **[smquery](smquery)**   |  Wrapper for query.  |
 
-### Logging ### 
+### Logging ###
+| | | 
+|:- | :- |
 | **logadd** | Add line to logfile |  
-|:------------------------------------|:---------------------|
 | **logentry** | Add line to logfile with date | 
 | **logsetfile** | Change logfile | 
 
