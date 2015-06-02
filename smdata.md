@@ -58,28 +58,33 @@ ans =
     name
 ```
 
-**name:**: the name of the channel, for example, 'voltage1' which must be a string.
+**name:**: the name of the channel, for example, 'voltage1'. Must be a string.
 
-**instchan:** this field is a 2 x 1 double that indicates which instrument, and channel (as indexed in smdata.inst(instrument).channels a certain channel refers to. For example,
+<a name="instchan"></a>
+**instchan:** A 2 x 1 double that indicates which instrument (as indexed by smdata.inst), and channel (as indexed in smdata.inst(instrument).channels) a certain channel refers to. For example,
 ```
-smdata.channles(4).instchan = [3 4]
+smdata.channels(4).instchan = [3 4]
 ```
 means that this channel is associated with smdata.inst(3).channels(4).
 
+<a name="rangeramp"></a>
 **rangeramp:** this field has 4 values: minimum allowed set value, maximum allowed set value, maximum allowed ramp rate, a software multiplier that will be used when setting the channel. For example
 ```
 instchan: [2 32]
 rangeramp: [-0.6000 0 0.0700 11]
 name: '4a'
 ```
-means that the channel named '4a' is associated with instrument 2, channel 32. It can be set from -.6 to 0 and a maximum ramp rate of .07/second. The rangeramep(4) of 11 means that if you issue the command
+means that the channel named '4a' is associated with instrument 2, channel 32. It can be set from -.6 to 0 and a maximum ramp rate of .07/second. Note that ramprate has no units, which makes sense since some channels will control voltages, others magnetic fields. You will need to check the driver to see what units are. 
+The rangeramp(4) of 11 means that if you issue the command
 ```
 smset('4a',-.4)
 ```
-channel 32 of instrument 2 will be set to -4.4.
+channel 32 of instrument 2 will be set to -4.4. Note that this implies for a channel that you readout, you will get the actual output divided by rangeramp(4). So if you are reading the voltage across a Gigaohm resistor, setting rangeramp(4) to 1e9 makes value read equal to the current. 
+
+If you exceed the limits of the rangeramp, the value will be set to the closest possible to the one specified, so -.7 becomes -.6 for channel '4a'. 
 
 ## smdata.chandisph ##
-is the matlab figure handle for the figure that shows all of the channels and their values. This handle is used to update the figure every time a channels is set or read.
+is the matlab figure handle for the figure that shows all of the channels and their values. This handle is used to update the figure every time a channels is set or read. 
 
 ## smdata.chanvals ##
 This double stores the value of every entry in smadata.channels. It gets updated every time smset or smget is called (evey time a channels is set or read). For example, if smdata.channels(4).name = '4a', and smdata.chanvals(4)=.4 means that, if called,
