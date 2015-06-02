@@ -8,44 +8,44 @@ Special Measure provides a simple frontend for MATLAB's instrument control toolb
 
 # Quick Reference #
 ## Structures ##
-  * [Scans\_new](Scans_new.md)
-  * [smdata\_new](smdata_new.md)
+  * [Scans](Scans_new)
+  * [smdata](smdata_new)
 
 ## Functions ##
 ### Main measurement routine ###
-| **[smrun](smrun.md)** | Run a scan. |
+| **[smrun](smrun)** | Run a scan. |
 |:----------------------|:------------|
 
 ### Channel Control ###
-| **[smset](smset.md)** |   Set channel values. |
+| **[smset](smset)** |   Set channel values. |
 |:----------------------|:----------------------|
-| **[smget](smget.md)** |  Read channel values. |
-| **[smprintchannels](smprintchannels.md)** | Print channel information |
-| **[smprintrange](smprintrange.md)** |    Print range and rate information |
+| **[smget](smget)** |  Read channel values. |
+| **[smprintchannels](smprintchannels)** | Print channel information |
+| **[smprintrange](smprintrange)** |    Print range and rate information |
 
 ### Scan configuration ###
-| **[smdiagpar](smdiagpar.md)**   | Configure scan rotation. |
+| **[smdiagpar](smdiagpar)**   | Configure scan rotation. |
 |:--------------------------------|:-------------------------|
-| **[smscanpar](smscanpar.md)**   | Set scan range and resolution. |
-| **[smalintrafo](smalintrafo.md)** | Set up a rotated scan.   |
-| **[smprintscan](smprintscan.md)** | Print scan parameters.   |
+| **[smscanpar](smscanpar)**   | Set scan range and resolution. |
+| **[smalintrafo](smalintrafo)** | Set up a rotated scan.   |
+| **[smprintscan](smprintscan)** | Print scan parameters.   |
 
 ### Setup ###
-| **[smaddchannel](smaddchannel.md)** | Create a new channel |
+| **[smaddchannel](smaddchannel)** | Create a new channel |
 |:------------------------------------|:---------------------|
-| **[sminitdisp](sminitdisp.md)**     |   Configure  figure 1001 to display current channel values.  To disable this feature, close figure 1001. |
+| **[sminitdisp](sminitdisp)**     |   Configure  figure 1001 to display current channel values.  To disable this feature, close figure 1001. |
 
 ### Instrument Control ###
-| **[smopen](smopen.md)**  |   Open instruments. |
+| **[smopen](smopen)**  |   Open instruments. |
 |:-------------------------|:--------------------|
-| **[smclose](smclose.md)** | Close instruments.  |
-| **[smprintinst](smprintinst.md)** |	 Print instrument information |
+| **[smclose](smclose)** | Close instruments.  |
+| **[smprintinst](smprintinst)** |	 Print instrument information |
 
 ### Low-level Instrument I/O ###
-| **[smprintf](smprintf.md)** | Wrapper for fprintf. |
+| **[smprintf](smprintf)** | Wrapper for fprintf. |
 |:----------------------------|:---------------------|
-| **[smscanf](smscanf.md)**   | Wrapper for fscanf.  |
-| **[smquery](smquery.md)**   |  Wrapper for query.  |
+| **[smscanf](smscanf)**   | Wrapper for fscanf.  |
+| **[smquery](smquery)**   |  Wrapper for query.  |
 
 
 ---
