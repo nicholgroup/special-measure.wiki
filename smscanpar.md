@@ -6,8 +6,8 @@ _loops_ defaults to ` 1:length(cntr) `.  Empty or omitted arguments are left unc
 
 Alternatively, if _cntr_ is `'gca'`, copy the range of the current plot to the scan.  This is handy for 'zooming in' on scans.
 ### See Also ###
-  * [scan](scan.md)
-  * [smdiagpar](smdiagpar.md)
+  * [Scans](Scans)
+  * [smdiagpar](smdiagpar)
 
 ### Known Bugs ###
 > This documentation is poor.
