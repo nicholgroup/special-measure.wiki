@@ -8,8 +8,8 @@ Special Measure provides a simple frontend for MATLAB's instrument control toolb
 
 # Quick Reference #
 ## Structures ##
-  * [Scans](Scans_new)
-  * [smdata](smdata_new)
+  * [Scans](Scans)
+  * [smdata](smdata)
 
 ## Functions ##
 ### Main measurement routine ###
@@ -47,6 +47,10 @@ Special Measure provides a simple frontend for MATLAB's instrument control toolb
 | **[smscanf](smscanf)**   | Wrapper for fscanf.  |
 | **[smquery](smquery)**   |  Wrapper for query.  |
 
+### Logging ### 
+| **logadd** | Add line to logfile |  
+| **logentry** | Add line to logfile with date | 
+| **logsetfile** | Change logfile | 
 
 ---
 
