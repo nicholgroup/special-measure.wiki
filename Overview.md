@@ -57,8 +57,8 @@ Special Measure provides a simple frontend for MATLAB's instrument control toolb
 ### Lookup Functions ###
 |    |      | 
 |:---------------- | :-------------- |
-| **[sminstlookup](sminstlookup)** | Converts str or cell array of instrument names to smdata indices |  
-| **[smchanlookup](smchanlookup)** | Converts str or cell array of channel names to smdata indices | 
+| **[sminstlookup](sminstlookup)** | Converts str or cell array of instrument names to vertical list of smdata indices |  
+| **[smchanlookup](smchanlookup)** | Converts str or cell array of channel names to vertical list of smdata indices | 
 | **[smchaninst](smchaninst)** | Gets the instrument and channel index for list of channels | 
 
 
