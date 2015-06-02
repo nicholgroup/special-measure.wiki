@@ -37,7 +37,7 @@ How instruments are stored and addressed by the control function is
 in principle arbitrary. However, I would recommend to follow the
 convention that GPIB, serial, VISA, and similar instruments (i.e. those
 controlled via the instrument control toolbox) be represented
-by an instrument object stored in in smdata.inst().data.inst, which is
+by an instrument object stored in in smdata.inst(#).data.inst, which is
 always kept open. smopen, smclose, smprintf, smscanf and smquery only
 work for instruments following this convention.
 
