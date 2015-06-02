@@ -32,7 +32,8 @@ Special Measure provides a simple frontend for MATLAB's instrument control toolb
 | **[smdiagpar](smdiagpar)**   | Configure scan rotation. |
 | **[smscanpar](smscanpar)**   | Set scan range and resolution. |
 | **[smalintrafo](smalintrafo)** | Set up a rotated scan.   |
-| **smsetscanconst** | Sets a new value for a scan const |
+| **smsetscanconst** | Sets a new value for a scan const of given setchan |
+| **smgetscanconst** | Gets value of scan const of given setchan |
 | **[smprintscan](smprintscan)** | Print scan parameters.   |
 
 ### Setup ###
