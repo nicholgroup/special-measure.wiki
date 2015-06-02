@@ -1,6 +1,6 @@
 # Writing Instrument Drivers #
 
-Adding new instruments consists of two parts: writing a [control function](#Control_Function.md) and specifying the instrument information in [\*smdata.inst\*](#smdata.inst.md), a struct array with the following fields:
+Adding new instruments consists of two parts: writing a [control function](#Control_Function) and specifying the instrument information in [\*smdata.inst\*](#smdata.inst), a struct array with the following fields:
 
 ### smdata.inst ###
 
@@ -45,4 +45,4 @@ For simple examples that can be adapted see for example smcHP1000A.m
 or smctemplate.m, which is intended to be a starting point for writing new drivers.
 
 ### See Also ###
-  * [smdata\_new](smdata_new.md)
+  * [smdata\_new](smdata_new)
