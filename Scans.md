@@ -12,10 +12,8 @@ Here is what matlab outputs when you type smscan:
 ```
 
 Here we will go through all of these fields and some additional ones too.
-
-[Loops](Scans#Loops)
-[Data](#Data)
-#Loops#
+[data](#data)
+# Loops #
 scan.loops is the meat of the scan. The loops contain all of the informations about which channels should be swept or ramped, which channels should be recorded, etc. The size of scan.loops dictates the dimension of the scan to be performed: a 1-D (line scan) will have one loop, a 2-D scan will have two loops, etc. In general, each iteration of a loop might sweep a channel and get another channel. scan.loop(1) is the inner-most loop (executed most often) and scan.loops(end) is the outter-most loop (executed least often). Let's take a look at what is inside each loop.
 
 ## setchan ##
@@ -149,6 +147,6 @@ cell arrays of function handles or struct arrays with fields fn
 
 For more details, see the auxiliary function fncall at the end of `smrun.m`.
 
-
+<a name="data"></a>
 #Data#
 scan.data is another optional field. Here you can store essentially anything that matlab knows how to handle: doubles, structs, strings, etc.
