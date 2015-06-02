@@ -10,7 +10,7 @@ connected devices.
 VISA: The connection for the given session has been lost.
 ```
 
-USB and Ethernet VISA connections will be closed if the device is disconnected or rebooted.  **[smclose](smclose.md)** and **[smopen](smopen.md)** the device.
+USB and Ethernet VISA connections will be closed if the device is disconnected or rebooted.  **[smclose](smclose)** and **[smopen](smopen)** the device.
 
 # AWG Errors #
 ```
