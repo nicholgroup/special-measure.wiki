@@ -73,8 +73,8 @@ Special Measure provides a simple frontend for MATLAB's instrument control toolb
 ### Logging ###
 |    |      | 
 |:---------------- | :-------------- |
-| **logadd** | Add line to logfile |  
-| **logentry** | Add line to logfile with date | 
+| **logadd** | Add line to logfile. Mostly used by smrun to save chanvals at the beginning of scan. |  
+| **logentry** | Add line to logfile with date. Mostly used by smrun to log times of all scans. | 
 | **logsetfile** | Change logfile | 
 
 ---
