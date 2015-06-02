@@ -47,7 +47,7 @@ Special Measure provides a simple frontend for MATLAB's instrument control toolb
 | **[smopen](smopen)**  |   Open instruments. |
 | **[smclose](smclose)** | Close instruments.  |
 | **[smprintinst](smprintinst)** |	 Print instrument information |
-| **smflush**   | Read data for all inst in smdata until BytesAvailable=0  |
+| **smflush**   | Read data from instrument until BytesAvailable=0  |
 
 ### Low-level Instrument I/O ###
 | | |
