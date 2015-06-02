@@ -42,6 +42,10 @@ This is the channel whose value is recorded at every point during the loop. Like
 The time (in seconds) to spend per point of each loop. If a loop has npoints=100 and a ramptime = .01 then one iteration of this loop will take one second. A negative ramptime is used to note that an instrument is capable of generating a ramp by itself (i.e. special measure does not need to set the setchans to each point). An empty ramptime (often used in outer loops of scans) signifies that the setchan is simply set (at a rate given by smdata.channels(ch).rangeramp(3)) to the appropriate value and held there. 
 Note that while rangeramp specifies a ramprate, this gives a ramptime. To check that the ramptime is admissible make sure it that (rng(2)-rng(1))/npoints/ramptime is less than rangeramp(3). 
 
+
+## waittime 
+Amount of time to wait after setting the setchans and before getting data from the getchans.
+
 <a name="trigfn"></a>
 ## trigfn ##
 This field, which may be left blank, is a function that is called for the first point of this loop. This is typically used to tell a self-ramping channel to start ramping or a buffered readout channel to start collecting data. 
