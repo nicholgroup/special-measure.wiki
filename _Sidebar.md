@@ -1,5 +1,5 @@
   * Getting Started
-    * [Special Measure](Special Measure)
+    * [Special Measure](Home)
     * [Installation](Installation)
     * [Function Overview](Overview)
     * [Error Messages](Error Messages)
