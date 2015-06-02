@@ -48,7 +48,7 @@ Special Measure provides a simple frontend for MATLAB's instrument control toolb
 | **[smquery](smquery)**   |  Wrapper for query.  |
 
 ### Logging ###
-|  h |    h | 
+|    |      | 
 |:---------------- | :-------------- |
 | **logadd** | Add line to logfile |  
 | **logentry** | Add line to logfile with date | 
