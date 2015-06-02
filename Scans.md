@@ -12,6 +12,12 @@ Here is what matlab outputs when you type smscan:
 ```
 
 Here we will go through all of these fields and some additional ones too.
+[Loops](#loops) 
+         [In Loop Functions](#trigfn)       
+[disp](#disp)
+[consts](#consts)
+[Configfn/Cleanupfn](#configfn)
+[How to specify in-scan functions](#fcns)
 [data](#data)
 
 <a name="loops"></a>
@@ -149,6 +155,7 @@ scan.cleanupfn.args = {'B',[0]};
 ```
 which will call smset('B',0) when the scan completes.
 
+<a name="fcns"></a>
 # A note on specifying user functions in scan #
 Functions lists to be exectuted at various points
 (prefn, postfn, datafn, procfn, trigfn) can be specified as
