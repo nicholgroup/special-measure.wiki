@@ -2,7 +2,7 @@
 
 Set _channels_ to _vals_.  _channels_ can be a single string, a cell array of strings, a channel number, or a vector of channel numbers.  _vals_ can correspondingly be a single value, a cell array of values, or a vector of values.  If _ramprate_ is not specified, the default from [smdata.channels] is used.
 
-Normally **smset** does not terminate until the ramp is complete.  However, if the ramprate is negative, it will set up the ramp for self-ramping channels but not wait for it to finish.  (This feature is chiefly used by [smrun](smrun.md).
+Normally **smset** does not terminate until the ramp is complete.  However, if the ramprate is negative, it will set up the ramp for self-ramping channels but not wait for it to finish.  (This feature is chiefly used by [smrun](smrun).
 ### Examples ###
 ```
   smset('1a',-.123);            % sets '1a' to -.123
@@ -11,7 +11,7 @@ Normally **smset** does not terminate until the ramp is complete.  However, if t
   smset('1a',-.4, .01);         % sets '1a' to -.4 ramping at .01/second
 ```
 ### See Also ###
-  * [smget](smget.md)
-  * [smprintchannels](smprintchannels.md)
-  * [smprintrange](smprintrange.md)
-  * [smdata](smdata.md) for a description of [smdata.channels].
+  * [smget](smget)
+  * [smprintchannels](smprintchannels)
+  * [smprintrange](smprintrange)
+  * [smdata](smdata) for a description of [smdata.channels].
