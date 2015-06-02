@@ -3,15 +3,15 @@ data = **smrun**(_scan_, _`[`filename`]`_)
 data = **smrun**(_filename_) (will assume _scan_ = _smscan_)
 
 Run a scan, optionally saving the result to a file.  See the page
-documenting the [scan](scan.md) structure for help in designing scans.
+documenting the [Scans](Scans) structure for help in designing scans.
 
 ### Examples ###
 > Fixme -- write an example
 
 ### See Also ###
-  * [smscanpar](smscanpar.md)
-  * [smdiagpar](smdiagpar.md)
-  * [smprintscan](smprintscan.md)
+  * [smscanpar](smscanpar)
+  * [smdiagpar](smdiagpar)
+  * [smprintscan](smprintscan)
 
 
 ---
