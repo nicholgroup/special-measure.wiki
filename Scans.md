@@ -73,7 +73,7 @@ scan.loops(l).trafofn{2}.args = {};
 assuming "slope" and "offset" exist. However, when trying to retrieve the scan, the values of slope and offset will not be easily accessed. It is often easier to store these in the trafofn.args field.
 
 ## procfn ##
-See [Procfn](Procfn.md) for details on how to use procfns.
+See [Procfn](Procfn) for details on how to use procfns.
 This is an optional field. If populated the procfn is capable of processing or analyzing data during the scan. This is useful if, for example, the scan produces a lot of data but only certain quantities such as means or histograms are desired.
 
 ## datafn ##
