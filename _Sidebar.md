@@ -1,4 +1,4 @@
-  * [Getting Started](Special Measure)
+  * Getting Started
     * [Special Measure](Special Measure)
     * [Installation](Installation)
     * [Function Overview](Overview)
