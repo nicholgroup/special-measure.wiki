@@ -45,9 +45,9 @@ Note that while rangeramp specifies a ramprate, this gives a ramptime. To check 
 
 ## waittime 
 Amount of time to wait after setting the setchans and before getting data from the getchans.
-
+## In-Loop Functions ## 
 <a name="trigfn"></a>
-## trigfn ##
+### trigfn ###
 This field, which may be left blank, is a function that is called for the first point of this loop. This is typically used to tell a self-ramping channel to start ramping or a buffered readout channel to start collecting data. 
 
 **Example**
@@ -61,7 +61,7 @@ which will call smatrigawg([16]) to trigger each iteration of the first loop. He
 This is often used with smatrigfn. 
 
 <a name="trafofn"></a>
-## trafofn ##
+### trafofn ###
 This is shorthand for transformation function. The first argument (named x below, not be be confused with trafofn.args) to the trafofn is a vector of the current values of loops variables, starting with the inner-most loop. The second argument (named y below) of the trafofn is the current value of all the channels, as store in smdata.chanvals.
 scan.loops(l).trafofn(k) will transform the range over which scan.loops(l).setchan{k} is swept. Ordinarily, a setchan is swept from rng(1) to rng(end) in npoints. However, it is often necessary to transform this sweep range into another one. For example, imagine we have
 ```
@@ -92,19 +92,19 @@ scan.loops(l).trafofn{2}.args = {};
 ```
 assuming "slope" and "offset" exist. However, when trying to retrieve the scan, the values of slope and offset will not be easily accessed. It is often easier to store these in the trafofn.args field.
 
-## prefn
+### prefn
 This is a function that is run before each point of the loop. This might be used, for instance, to start a function that feedbacks on a sensor so that it is centered, or to arm a ADQ for acquisition. This uses the same format as the trigfn and postfn. 
 
-## postfn
+### postfn
 this is a function that is run after each point of the loop. This might be used to start a script to perform nuclear feedback or to check the values of the magnetic field gradient. This uses the same format as the trigfn and prefn. 
 
 <a name="procfn"></a>
-## procfn ##
+### procfn ##
 See [Procfn](Procfn) for details on how to use procfns.
 This is an optional field. If populated the procfn is capable of processing or analyzing data during the scan. This is useful if, for example, the scan produces a lot of data but only certain quantities such as means or histograms are desired.
 
 <a name="datafn"></a>
-## datafn ##
+### datafn ##
 Like procfn, scan.loops(l).datafn is able to do simple processing on the data. Unlike the procfn, a datafn is only passed the data from the current loop iteration. This limits the datafn somewhat in functionality but makes it significantly faster.
 
 <a name="saveloop"></a>
