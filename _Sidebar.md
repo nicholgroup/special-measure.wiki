@@ -22,6 +22,9 @@
       * [smdiagpar](smdiagpar)
       * [smscanpar](smscanpar)
       * [smprintscan](smprintscan)
+    * Running Scans 
+      * [smabufconfig2](smabufconfig2) 
+      * [smnext](smnext)
   * Advanced Topics
     * [Writing Drivers](Writing Drivers)
     * [Instrument Control](Instrument Control)
