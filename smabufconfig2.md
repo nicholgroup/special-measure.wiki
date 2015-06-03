@@ -12,7 +12,7 @@ This is not pseduocode: it first mentions how `smabufconfig2` is typically used,
 * If 'trig' is a `cntrl`, sets the trigfn to be `smatrigfn`, with the arguments of `setic`, `getic`. 
 * The lock-in buffered readout is set up with arguments 'trig', 1, [scan.loops(1).npoints,  1/scan.loops(1).ramptime]. This calls the driver with option 5 to configure the scan, then sets `smatrigfn` as a `trigfn` in the 1st loop with `getchan` and `setchan` instchans.
 
-# Pulsed Scans # 
+## Pulsed Scans  
 * When `smabufconfig2` is used with the DAQ for pulsing, the arguments used are: `ctrl`: 'fast arm', `getrng`: 1, and `setrng`: [npulse 1/pulselength]. 
 * If 'fast' is used and there's no `loop` given, sets `loop` to 1.
 * Sets `getic` to be all the `getchans` in `loop` of the passed scan. In this case, these are DAQ channels and Time.
