@@ -45,7 +45,7 @@ Note that while rangeramp specifies a ramprate, this gives a ramptime. To check 
 
 ## waittime 
 Amount of time to wait after setting the setchans and before getting data from the getchans.
-## In-Loop Functions ## 
+## In-Loop Functions 
 <a name="trigfn"></a>
 ### trigfn ###
 This field, which may be left blank, is a function that is called for the first point of this loop. This is typically used to tell a self-ramping channel to start ramping or a buffered readout channel to start collecting data. 
