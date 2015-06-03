@@ -7,13 +7,12 @@
 
 
 This is not pseduocode: it first mentions how `smabufconfig2` is typically used, e.g. with lock-ins, then goes through how it is used in running pulsed scans.
-* The lock-in buffered readout is set up with arguments 'trig', 1, [scan.loops(1).npoints,  1/scan.loops(1).ramptime]. This calls the driver with option 5 to configure the scan, then sets `smatrigfn` as a `trigfn` in the 1st loop with getchan and setchan instchans.
+* If this uses the 'fast' `cntrl`, the buffered readout `getchan` is in the first loop, and data comes from, e.g. many pulses running for each point in the first loop. Otherwise, the `getchan` is in the 2nd (or greater) loop, and comes from SM sweeping through a line of data. In each case, `smabufconfig2` may reconfigure the number of points and `ramptime` in the scan so that the rate is a multiple of the sampling rate of the readout instrument, and the `setrng(s)` fulfill all other weird instrumental requirements.  
 * If not using fast, `loop` is set to 2, and `setic` is set to the `setchans` of the first loop in the scan. If setrng is given, we now select only the `setchan` with index `setrng`. We then gather the `getchans` from the loop 2, and select the one given by `getrng` if its given. Next, loop through the `getchans`, calling their driver with the arguments scan.loops(1).npoints, 1/abs(scan.loops(1).ramptime) and the `setrng`. Note: it seems like only very strange cases would have this work, given that it also defines which `setchan` we are using. 
 * If 'trig' is a `cntrl`, sets the trigfn to be `smatrigfn`, with the arguments of `setic`, `getic`. 
-
+* The lock-in buffered readout is set up with arguments 'trig', 1, [scan.loops(1).npoints,  1/scan.loops(1).ramptime]. This calls the driver with option 5 to configure the scan, then sets `smatrigfn` as a `trigfn` in the 1st loop with `getchan` and `setchan` instchans.
 
 # Pulsed Scans # 
-* If this uses the 'fast' `cntrl`, the buffered readout `getchan` is in the first loop, and data comes from, e.g. many pulses running for each point in the first loop. Otherwise, the `getchan` is in the 2nd (or greater) loop, and comes from SM sweeping through a line of data. In each case, `smabufconfig2` may reconfigure the number of points and `ramptime` in the scan so that the rate is a multiple of the sampling rate of the readout instrument, and the `setrng(s)` fulfill all other weird instrumental requirements.  
 * When `smabufconfig2` is used with the DAQ for pulsing, the arguments used are: `ctrl`: 'fast arm', `getrng`: 1, and `setrng`: [npulse 1/pulselength]. 
 * If 'fast' is used and there's no `loop` given, sets `loop` to 1.
 * Sets `getic` to be all the `getchans` in `loop` of the passed scan. In this case, these are DAQ channels and Time.
