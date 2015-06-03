@@ -1,0 +1,2 @@
+` data = smget(channels) `
+
