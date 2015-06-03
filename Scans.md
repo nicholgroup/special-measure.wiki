@@ -182,4 +182,16 @@ For more details, see the auxiliary function fncall at the end of `smrun.m`.
 
 <a name="data"></a>
 #Data#
-scan.data is another optional field. Here you can store essentially anything that matlab knows how to handle: doubles, structs, strings, etc.
+scan.data is another optional field. Here you can store essentially anything that matlab knows how to handle: doubles, structs, strings, etc. 
+Often this is used to store miscellaneous information about the experiment that does not fit neatly into the Special Measure framework. For instance, a Spin Qubits scan contains scan.data.pulsegroups: 
+```
+          name: 'dBz_21_04_128_1_44_3_A'
+        seqind: 260
+    lastupdate: 7.3610e+05
+        npulse: [128 1]
+         nline: 2
+          nrep: 1
+      lastload: 7.3610e+05
+       zerolen: [128x2 double]
+       readout: [1 2.3500 1.5000]
+```
