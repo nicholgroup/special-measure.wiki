@@ -14,7 +14,7 @@ This is not pseduocode: it first discusses how `smabufconfig` is used in running
 * If 'fast' is used and there's no `loop` given, sets `loop` to 1.
 * Sets `getic` to be all the `getchans` in `loop` of the passed scan. In this case, these are DAQ channels and Time.
  * Since `getrng` is passed and is 1, the getchan is now set to be the first of the getchans, i.e. the DAQ channel. 
-* Because 'fast' is a `ctrl`, loops through the getchans, in this case just the first DAQ fn, and calls it with option 5 and [npulse 1/pulselength].
+* Because 'fast' is a `ctrl`, loops through the getchans, in this case just the first DAQ fn, and calls it with option 5 and [npulse 1/pulselength], which will configure the DAQ. 
 * If 'arm' is a `ctrl`, sets the first scan `prefn` to call the `smatrigfn` with operation 4. In the scan, smatrigfn will then call the DAQ driver. 
 * If not using fast, loop is set to 2, and setic is set to the setchans of the first loop in the scan. If setrng is given, we now select only the setchan with index setrng. We then gather the getchans from the loop 2, and select the one given by getrng if its given. Next, loop through the getchans, calling their driver with the arguments scan.loops(1).npoints, 1/abs(scan.loops(1).ramptime) and the setrng. Note: it seems like only very strange cases would have this work, given that it also defines which setchan we are using. 
 * If 'trig' is a `cntrl`, sets the trigfn to be `smatrigfn`, with the arguments of setic, getic. 
