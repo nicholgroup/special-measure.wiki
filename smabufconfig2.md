@@ -2,8 +2,8 @@
  
 * cntrl: 'fast', 'arm', 'trig'
 * getrng: The index of the `getchan(s)` in `loop` 
-* setrng`: Arguments for the readout driver that will configure readout. Typically `npoints` and `rate`. 
-* loop`: Loop containing the `getchan` whose readout we are configuring. 
+* setrng: Arguments for the readout driver that will configure readout. Typically `npoints` and `rate`. 
+* loop: Loop containing the `getchan` whose readout we are configuring. 
 
 
 This is not pseduocode: it first discusses how `smabufconfig` is used in running pulsed scans, and then briefly discusses it with respect to buffered readout in charge scans, both DAQ and Lock-In based. 
