@@ -34,6 +34,11 @@ Special Measure provides a simple frontend for MATLAB's instrument control toolb
 | **smgetscanconst** | Gets value of scan const of given setchan |
 | **[smprintscan](smprintscan)** | Print scan parameters.   |
 
+Running Scans 
+| | |
+|:----------------------|:----------------------|
+| **[smnext](smnext)**   | Create numbered filenames for scans |
+
 ### Setup ###
 | | |
 |:----------------------------|:-------------------------------------|
