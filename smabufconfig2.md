@@ -9,9 +9,9 @@
 This is not pseduocode: it first discusses how `smabufconfig` is used in running pulsed scans, and then briefly discusses it with respect to buffered readout in charge scans, both DAQ and Lock-In based. 
 
 
-* If this uses the 'fast' `cntrl`, the buffered readout `getchan` is in the first loop, and data comes from, e.g. many pulses running for each point in the first loop. Otherwise, the `getchan` is in the 2nd (or greater) loop, and comes from SM sweeping through a line of data. In each case, `smabufconfig2` may reconfigure the number of points and `ramptime` in the scan so that the rate is a multiple of the sampling rate of the readout instrument, and the `setrng`(s) fulfill all other weird instrumental requirements.  
+* If this uses the 'fast' `cntrl`, the buffered readout `getchan` is in the first loop, and data comes from, e.g. many pulses running for each point in the first loop. Otherwise, the `getchan` is in the 2nd (or greater) loop, and comes from SM sweeping through a line of data. In each case, `smabufconfig2` may reconfigure the number of points and `ramptime` in the scan so that the rate is a multiple of the sampling rate of the readout instrument, and the `setrng(s)` fulfill all other weird instrumental requirements.  
 * When `smabufconfig2` is used with the DAQ for pulsing, the arguments used are: `ctrl`: 'fast arm', `getrng`: 1, and `setrng`: [npulse 1/pulselength]. 
-* If a 'fast' is a `cntrl` and there's no loop given, sets the loop to 1.
+* If 'fast' is used and there's no loop given, sets the loop to 1.
  \item Sets `getic` to be all the `getchans` in `loop` of the passed scan. In this case, these are DAQ channels and Time.
  \item Since `getrng` is passed and is 1, the getchan is now set to be the first of the getchans, i.e. the DAQ channel. 
 * Because 'fast' is a `ctrl`, loops through the getchans, in this case just the first DAQ fn, and calls it with option 5 and [npulse 1/pulselength].
