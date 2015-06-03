@@ -1,7 +1,7 @@
 `smabufconfig2(scan, cntrl, getrng, setrng, loop``
  
 * cntrl: 'fast', 'arm', 'trig'
-* getrng: The index of the `getchan`(s) in `loop` 
+* getrng: The index of the `getchan(s)` in `loop` 
 * setrng`: Arguments for the readout driver that will configure readout. Typically `npoints` and `rate`. 
 * loop`: Loop containing the `getchan` whose readout we are configuring. 
 
