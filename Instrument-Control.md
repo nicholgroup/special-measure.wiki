@@ -1,5 +1,5 @@
-# Serial / COM # 
+# Serial / COM
 
-# GPIB / VISA # 
+# GPIB / VISA 
 
-# C # 
+# C 
