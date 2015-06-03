@@ -173,10 +173,10 @@ which will call smset('B',0) when the scan completes.
 
 <a name="fcns"></a>
 # A note on specifying user functions in scan #
-Functions lists to be exectuted at various points
+Functions lists to be executed at various points
 (prefn, postfn, datafn, procfn, trigfn) can be specified as
 cell arrays of function handles or struct arrays with fields fn
-(function handle) and args (cell array with user arguments to be passed).  Any function handle can be repaced by a string, which will be interpreted by MATLAB's `str2func`.
+(function handle) and args (cell array with user arguments to be passed).  Any function handle can be replaced by a string, which will be interpreted by MATLAB's `str2func`.
 
 For more details, see the auxiliary function fncall at the end of `smrun.m`.
 
