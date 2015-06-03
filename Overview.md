@@ -38,6 +38,7 @@ Special Measure provides a simple frontend for MATLAB's instrument control toolb
 | | |
 |:----------------------|:----------------------|
 | **[smnext](smnext)**   | Create numbered filenames for scans |
+| **[smabufconfig2](smabufconfig2)** | Configure buffered readout |  
 
 ### Setup ###
 | | |
@@ -94,11 +95,5 @@ Special Measure provides a simple frontend for MATLAB's instrument control toolb
 | **smaDMMsnglmode**      |	     Restore default sample parameters for DMM(s). |
 | **smastopYokos**        |	     Stop ramps on Yokos.                          |
 
-### Trigger routines (used as trigfn's) ###
-| **smatrigYokoSR830dmm** | |
-|:------------------------|:|
-| **smatrigYokoTDS**      | |
-| **smatrigYokoSR830**    | (Obsolete, no longer maintained) |
-| **smatrig**             | |
 
 
