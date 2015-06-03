@@ -169,6 +169,8 @@ scan.cleanupfn.args = {[@smset] 'B',[0]};
 ```
 which will call smset('B',0) when the scan completes.
 
+# postfn 
+
 <a name="fcns"></a>
 # A note on specifying user functions in scan #
 Functions lists to be exectuted at various points
