@@ -1,4 +1,4 @@
-**smprintrange**(_`[`ch`]`_)
+**smprintrange**(_[ch]_)
 > Print the range, ramp rate, and attenuation on _ch_.  _ch_ can
 be a vector of channel numbers, a channel name, or a cell array of channel names.  If _ch_ is omitted, all channels are printed.
 
