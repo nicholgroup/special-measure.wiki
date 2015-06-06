@@ -17,7 +17,7 @@ CH   Name               Min         Max  Rate (1/s)      Factor
  4   4a                -0.6           0        0.07          11
  5   1b                -0.6           0        0.07          11
 
->> sprintrange('PlsRamp3')
+>> smprintrange('PlsRamp3')
 CH   Name               Min         Max  Rate (1/s)      Factor
 ---------------------------------------------------------------
 54   PlsRamp3        -0.014       0.014      1e+002          71
