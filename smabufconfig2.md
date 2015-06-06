@@ -2,7 +2,7 @@ This configures instruments for buffered readout and sets up a trigger. It takes
 `smabufconfig2(scan, cntrl, getrng, setrng, loop)`
  
 * cntrl: 'fast', 'arm', 'trig', 'end'
-* getrng: The index of the `getchan(s)` in _loop_ -- so if you want only the second getchan, _getrng_ = 2. 
+* getrng: The index of the _getchan(s)_ in _loop_ -- so if you want only the second getchan, _getrng_ = 2. 
 * setrng: If the ctrl is 'fast', this gives arguments for the readout driver that will configure readout. Typically _npoints_ and _rate_. If not, this gives indices of _setchans_ in the first loop to trigger. 
 * loop: Loop containing the _getchan_ whose readout we are configuring. This is can only be used for fastmode, otherwise loop is set to 2. 
 
@@ -13,8 +13,8 @@ This configures instruments for buffered readout and sets up a trigger. It takes
 
 ## Pulsed Scans  
 * When `smabufconfig2` is used with the DAQ for pulsing, the arguments used are: _cntrl_: 'fast arm', _getrng_: 1, and _setrng_: [npulse 1/pulselength]. 
-* If 'fast' is used and there's no _loop_ given, sets `loop` to 1.
-* Sets _getic_ to be all the _getchans_ in `loop` of the passed scan. In this case, these are DAQ channels and Time.
+* If 'fast' is used and there's no _loop_ given, sets _loop_ to 1.
+* Sets _getic_ to be all the _getchans_ in _loop_ of the passed scan. In this case, these are DAQ channels and Time.
  * Since _getrng_ is passed and is 1, the getchan is now set to be the first of the getchans, i.e. the DAQ channel. 
 * Because 'fast' is a _ctrl_, loops through the getchans, in this case just the first DAQ fn, and calls it with option 5 and [npulse 1/pulselength], which will configure the DAQ. 
 * If 'arm' is a _ctrl_, sets the first scan _prefn_ to call the `smatrigfn` with operation 4. In the scan, smatrigfn will then call the DAQ driver to arm it. 
@@ -22,6 +22,6 @@ This configures instruments for buffered readout and sets up a trigger. It takes
   
 * Example with Pulses:  
  
-  The DAQ is configured in `smabufconfig2` with a 'rate' of the inverse pulse length, and with _npoints_ = _nloop_ * _npulse_. _downsamp_ gives the number of points collected by the DAQ in one pulse. For instance, with _samprate_ = 50 MHz and pulse length = 4 us, _downsamp_=200 = length(mask), which is true for something like 172:193. For _nloop_ = 100 and `npulse` = 75, npts = 100 * 75 * 200 = 1,500,000, which will take up 2 buffers. 
+  The DAQ is configured in `smabufconfig2` with a 'rate' of the inverse pulse length, and with _npoints_ = _nloop_ * _npulse_. _downsamp_ gives the number of points collected by the DAQ in one pulse. For instance, with _samprate_ = 50 MHz and pulse length = 4 us, _downsamp_=200 = length(mask), which is true for something like 172:193. For _nloop_ = 100 and _npulse_ = 75, npts = 100 * 75 * 200 = 1,500,000, which will take up 2 buffers. 
     
    As the data is gathered, it is reshaped to have size _downsamp_ x _nsamp_, where _nsamp_ is the number of samples per record (see description of DAQ driver above for more information). Points with indices (172:193,:) are gathered and averaged, so that we end up with 100 * 75 = 7500 points. 
