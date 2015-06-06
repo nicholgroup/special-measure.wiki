@@ -1,4 +1,5 @@
-Print the number, name, device, device name, and device's channel name for a list of channels. ch can be a vector of channel numbers, a channel name, or a cell array of channel names. If ch is omitted, all channels are printed.
+**smprintchannels**(_ch_)
+> Print the number, name, device, device name, and device's channel name for a list of channels. ch can be a vector of channel numbers, a channel name, or a cell array of channel names. If ch is omitted, all channels are printed.
 
 ```
 smprintchannels
