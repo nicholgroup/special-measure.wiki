@@ -27,6 +27,7 @@
       * [smabufconfig2](smabufconfig2) 
       * [smnext](smnext)
       * [smatrigfn](smatrigfn)
+      * [smundo](smundo)
   * Advanced Topics
     * [Writing Drivers](Writing Drivers)
     * [Instrument Control](Instrument Control)
