@@ -32,13 +32,13 @@ Let's discuss these out of order:
 
 **name:** the name of the instrument, for example, "YOKO1." It is a user define field to help you keep track of the instrument and is helpful if more than one instrument of the same kind of "device" is present.
 
-**type:** Specifies if the channel is autoramping (type = 1) or not (type = 0)
+**cntrlfn:** Is a handle to the driver (function that controls the instruments) for the instrument. For example @smcYoko. Drivers will have at least a read and or set function, and many more complicated drivers allow triggering, arming, and configuring the instrument. For more information, see [ICO](ico)
 
-**cntrlfn:** Is a handle to the driver (function that controls the instruments) for the instrument. For example @smcYoko.
-
-**channels:** Is a list (char array) of all of the channels that the instrument has. These can include channels that can be set, read, and both. For example "v1", "V2". The possibilities are typically listed in the driver. 
+**channels:** Is a list (char array) of all of the channels that the instrument has. These can include channels that can be set, read, and both. For example "v1", "FREQ", 'Bx'. The possibilities are typically listed in the driver. 
 
 **datadim:** The size of values that may be read (set) from (by) the instrument. This is used if an instrument is capable of returning an array of values (e.g. an entire line scan). There is one datadim entry for each channel in the field smdata.inst(x).channels. An empty datadim implies a scalar value.
+
+**type:** Specifies if the channel is selframping (type = 1) or not (type = 0). (For instance, Yokos, DACs, and many magnets have the ability to ramp themselves, instead of being stepped by smset). 
 
 **data:** smdata.inst(x).data is where information about how to control the instrument is stored. For example, this field usually has a single field, smdata.inst(x).data.inst which is a matlab object handle such as GPIB, USB, VISA, etc. For more information on how to set up instruments, see [Instrument Control](Instrument Control). 
 
@@ -83,6 +83,8 @@ channel 32 of instrument 2 will be set to -4.4. Note that this implies for a cha
 
 If you exceed the limits of the rangeramp, the value will be set to the closest possible to the one specified, so -.7 becomes -.6 for channel '4a'. 
 
+*Be aware* that smdata.channels(i) does not have 'all' the information about channel i. You will need to check the corresponding instrument and cntrlfn to see what dimension the data it returns, if it is self ramping, and what actions you can perform with it. To do this, and specifying the channel.instchan as equal to [inst chan], check, respectively, smdata.inst(inst).type(chan) for self-ramping, smdata.inst(inst).datadim(chan) for the dimension of the data, and read the driver to find actions using the channel with the name smdata.inst(inst).channels(chan). Note also that often the channels name is not used in the driver, just its index. This is its smdata.inst(inst).channels index, not its smdata.channels index.  
+
 ## smdata.chandisph ##
 is the matlab figure handle for the figure that shows all of the channels and their values. This handle is used to update the figure every time a channels is set or read. 
 
@@ -103,7 +105,7 @@ smdata.configch is 1 x n double of all of the channels that will be logged at th
 ```
 smdata.configch = [1 4 5 6 7]
 ```
-means that the values of smdata.channels(1 4 5 6 7) will be logged (POOR NOTATION).
+means that the values of smdata.channels(1 4 5 6 7) will be logged (saved with the scan/data file).
 
 ## smdata.configfn ##
 
