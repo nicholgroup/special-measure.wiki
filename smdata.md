@@ -1,5 +1,7 @@
 # smdata #
 
+> smdata is a struct that contains most of the information MATLAB needs to control and get information from the instruments on your set up. We often refer to it as a rack, and you'll need to load it before running scans or getting data from instruments. 
+
 Let's look at what is inside smdata
 ```
 smdata=
@@ -10,9 +12,14 @@ smdata=
      configch: [1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 37 38 39 56 29 52 53 54 55 30]
      configfn: {}
 ```
+* [smdata.inst](#inst)
+* [smdata.channels](#channels)
+* [smdata.chandisph](#chandisp)
+* [Configch / Chanvals](#chanvals)
 
 Lets see what each field is:
 
+<a name="inst"></a>
 # smdata.inst #
 smdata.inst is a struct array of all the instruments that special measure knows how to set, read, and control. It has
 ```
@@ -42,7 +49,7 @@ Let's discuss these out of order:
 
 **data:** smdata.inst(x).data is where information about how to control the instrument is stored. For example, this field usually has a single field, smdata.inst(x).data.inst which is a matlab object handle such as GPIB, USB, VISA, etc. For more information on how to set up instruments, see [Instrument Control](Instrument Control). 
 
-
+<a name="channels"></a>
 ## smdata.channels ##
 smdata.channels has an entry for each channel, which represents some parameter, i.e. an input or and output of an instrument. There is currently no distinction between write and read channels. All channels should support a read operation, but it is up to the user to make sure that channels that do not support write operations (typically acquisition devices) are not used as set channels.
 
@@ -83,11 +90,14 @@ channel 32 of instrument 2 will be set to -4.4. Note that this implies for a cha
 
 If you exceed the limits of the rangeramp, the value will be set to the closest possible to the one specified, so -.7 becomes -.6 for channel '4a'. 
 
-*Be aware* that smdata.channels(i) does not have 'all' the information about channel i. You will need to check the corresponding instrument and cntrlfn to see what dimension the data it returns, if it is self ramping, and what actions you can perform with it. To do this, and specifying the channel.instchan as equal to [inst chan], check, respectively, smdata.inst(inst).type(chan) for self-ramping, smdata.inst(inst).datadim(chan) for the dimension of the data, and read the driver to find actions using the channel with the name smdata.inst(inst).channels(chan). Note also that often the channels name is not used in the driver, just its index. This is its smdata.inst(inst).channels index, not its smdata.channels index.  
+**Be aware** that smdata.channels(i) does not have 'all' the information about channel i. You will need to check the corresponding instrument and cntrlfn to see what dimension the data it returns, if it is self ramping, and what actions you can perform with it. To do this, and specifying the channel.instchan as equal to [inst chan], check, respectively, smdata.inst(inst).type(chan) for self-ramping, smdata.inst(inst).datadim(chan) for the dimension of the data, and read the driver to find actions using the channel with the name smdata.inst(inst).channels(chan). Note also that often the channels name is not used in the driver, just its index. This is its smdata.inst(inst).channels index, not its smdata.channels index.  
 
+<a name="chandisp"></a>
 ## smdata.chandisph ##
 is the matlab figure handle for the figure that shows all of the channels and their values. This handle is used to update the figure every time a channels is set or read. 
 
+
+<a name="chanvals"></a>
 ## smdata.chanvals ##
 This double stores the value of every entry in smadata.channels. It gets updated every time smset or smget is called (evey time a channels is set or read). For example, if smdata.channels(4).name = '4a', and smdata.chanvals(4)=.4 means that, if called,
 ```
