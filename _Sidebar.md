@@ -16,6 +16,7 @@
     * Channel Control
       * [smget](smget)
       * [smset](smset)
+      * [smrestore](smrestore)
       * [smprintchannels](smprintchannels)
       * [smprintrange](smprintrange)
     * Scan Configuration
