@@ -40,6 +40,7 @@ Special Measure provides a simple frontend for MATLAB's instrument control toolb
 | **[smnext](smnext)**   | Create numbered filenames for scans |
 | **[smabufconfig2](smabufconfig2)** | Configure buffered readout |  
 | **[smatrigfn](smatrigfn)** | Send a software trigger | 
+| **[smundo](smundo)** | Deletes most recent sm file in folder | 
 
 ### Setup ###
 | | |
