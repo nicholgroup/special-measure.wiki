@@ -96,6 +96,9 @@ Special Measure provides a simple frontend for MATLAB's instrument control toolb
 | **smarampYokoTDS**      |      Set up linewise acquisition with TDS5104.     |
 | **smaDMMsnglmode**      |	     Restore default sample parameters for DMM(s). |
 | **smastopYokos**        |	     Stop ramps on Yokos.                          |
+| **smadacinit**          | Initialize DACs to correct mode, values | 
+| **smadachandshake**     | Check which DAC you are connected to | 
+
 
 
 
