@@ -28,6 +28,9 @@
       * [smnext](smnext)
       * [smatrigfn](smatrigfn)
       * [smundo](smundo)
+    * Instrument Configuration 
+      * [smadacinit](smadacinit)
+      * [smadachandshake](smadachandshake)
   * Advanced Topics
     * [Writing Drivers](Writing Drivers)
     * [Instrument Control](Instrument Control)
