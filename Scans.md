@@ -74,21 +74,21 @@ scan.loops(l).trafofn(1).fn = @(x,y) x(1);
 ```
 > which is the identity function. This is the trivial trafofn. A blank trafofn will also be set to the identity by smrun.  We want to transform the values of V2, which is scan.loops(l).setchan{2}, so we set
 ```
-scan.loops(l).trafofn{2}.fn = @(x,y)-1*x(1);
-scan.loops(l).trafofn{2}.args = {};
+scan.loops(l).trafofn(2).fn = @(x,y)-1*x(1);
+scan.loops(l).trafofn(2).args = {};
 ```
 which will invert the range for the channel V2.
 We can imagine a more complicated trafofn such as
 ```
-scan.loops(l).trafofn{2}.fn = @(x,y,p)-p(1)*x(1)+p(2);
-scan.loops(l).trafofn{2}.args = {[4,23]};
+scan.loops(l).trafofn(2).fn = @(x,y,p)-p(1)*x(1)+p(2);
+scan.loops(l).trafofn(2).args = {[4,23]};
 ```
 which would pass the argument [4,23] to the trafofn to be used in place of p.
 
 **NB**: It is possible to use a variable in the workspace as part of a trafofn.
 ```
-scan.loops(l).trafofn{2}.fn = @(x,y,p)slope*x(1)+offset;
-scan.loops(l).trafofn{2}.args = {};
+scan.loops(l).trafofn(2).fn = @(x,y,p)slope*x(1)+offset;
+scan.loops(l).trafofn(2).args = {};
 ```
 assuming "slope" and "offset" exist. However, when trying to retrieve the scan, the values of slope and offset will not be easily accessed. It is often easier to store these in the trafofn.args field.
 
