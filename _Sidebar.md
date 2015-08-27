@@ -6,6 +6,7 @@
     * [ICO](ICO)
   * Structure Reference
     * [Scans](Scans)
+
     * [smdata](smdata)
   * Function Reference
     * [smrun](smrun)
@@ -23,6 +24,7 @@
       * [smdiagpar](smdiagpar)
       * [smscanpar](smscanpar)
       * [smprintscan](smprintscan)
+      * [procfn](procfn)
     * Running Scans 
       * [smabufconfig2](smabufconfig2) 
       * [smnext](smnext)
