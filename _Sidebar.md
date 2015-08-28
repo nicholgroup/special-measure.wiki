@@ -6,7 +6,6 @@
     * [ICO](ICO)
   * Structure Reference
     * [Scans](Scans)
-
     * [smdata](smdata)
   * Function Reference
     * [smrun](smrun)
