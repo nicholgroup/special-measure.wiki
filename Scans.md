@@ -19,6 +19,7 @@ Here we will go through all of these fields and some additional ones too.
 * [Configfn/Cleanupfn](#configfn)
 * [How to specify in-scan functions](#fcns)
 * [data](#data)
+* [Halting scan](#halt)
 
 <a name="loops"></a>
 # Loops #
@@ -68,11 +69,11 @@ scan.loops(l).trafofn(k) will transform the range over which scan.loops(l).setch
  scan.loops(1).setchan = {'V1','V2'}; 
  scan.loops(1).rng = [-.001 .001];
 ```
-> This means that both V1 and V2 will be simultaneously swept from -.001 to .001. However, imagine that  we would like to sweep V1 from -.001 to .001, but we want V2 to be swept from .001 to -.001.  The trafofn is a handy way to do this. If we set scan.loops(l).rng=[-.001 .001], which is the range we want for V1, then we want
+This means that both V1 and V2 will be simultaneously swept from -.001 to .001. However, imagine that  we would like to sweep V1 from -.001 to .001, but we want V2 to be swept from .001 to -.001.  The trafofn is a handy way to do this. If we set scan.loops(l).rng=[-.001 .001], which is the range we want for V1, then we want
 ```
 scan.loops(l).trafofn(1).fn = @(x,y) x(1);
 ```
-> which is the identity function. This is the trivial trafofn. A blank trafofn will also be set to the identity by smrun.  We want to transform the values of V2, which is scan.loops(l).setchan{2}, so we set
+which is the identity function. This is the trivial trafofn. A blank trafofn will also be set to the identity by smrun.  We want to transform the values of V2, which is scan.loops(l).setchan{2}, so we set
 ```
 scan.loops(l).trafofn(2).fn = @(x,y)-1*x(1);
 scan.loops(l).trafofn(2).args = {};
@@ -92,12 +93,18 @@ scan.loops(l).trafofn(2).args = {};
 ```
 assuming "slope" and "offset" exist. However, when trying to retrieve the scan, the values of slope and offset will not be easily accessed. It is often easier to store these in the trafofn.args field.
 
+The format of how the function is called is: 
+`val2 = trafocall(scandef(j).trafofn, x2, smdata.chanvals)`
+
 ### prefn
 This is a function that is run before each point of the loop. This might be used, for instance, to start a function that feedbacks on a sensor so that it is centered, or to arm a ADQ for acquisition. This uses the same format as the trigfn and postfn. 
 
+The format of how the function is called is: 
+`fncall(scandef(j).prefn, xtrans)`;
 ### postfn
 this is a function that is run after each point of the loop. This might be used to start a script to perform nuclear feedback or to check the values of the magnetic field gradient. This uses the same format as the trigfn and prefn. 
 
+fncall(scandef(j).postfn, xtrans);
 <a name="procfn"></a>
 ### procfn ##
 See [Procfn](Procfn) for details on how to use procfns.
@@ -169,6 +176,8 @@ scan.cleanupfn.args = {[@smset] 'B',[0]};
 ```
 which will call smset('B',0) when the scan completes.
 
+The function's format is: `scan = scan.cleanupfn(k).fn(scan, scan.cleanupfn(k).args{:});`
+This is run even if the scan is escaped out of in the middle. 
 # postfn 
 
 <a name="fcns"></a>
@@ -179,6 +188,23 @@ cell arrays of function handles or struct arrays with fields fn
 (function handle) and args (cell array with user arguments to be passed).  Any function handle can be replaced by a string, which will be interpreted by MATLAB's `str2func`.
 
 For more details, see the auxiliary function fncall at the end of `smrun.m`.
+
+Sample function for each format: 
+
+Struct: 
+`prefn.fn(1).fn = @smset
+`prefn.fn(1).args = {'B',0}`
+
+String: 
+prefn.fn(1).fn = '@smset'  (this can be useful to avoid carrying around a big workspace) 
+prefn.fn(1).args = {'B',0} (same as above) 
+
+Cell: 
+prefn.fn{1} = @sm_setgradient;
+
+Cell / string
+prefn.fn{1} = '@sm_setgradient'; 
+Note that the two cell formats cannot take arguments. 
 
 <a name="data"></a>
 #Data#
@@ -195,3 +221,10 @@ Often this is used to store miscellaneous information about the experiment that 
        zerolen: [128x2 double]
        readout: [1 2.3500 1.5000]
 ```
+# Halting Scans #
+<a name="halt"></a>
+If you decide in the middle of a scan that you want to end the scan or pause it to get access to MATLAB again, you can do so cleanly by: 
+-End scan: press escape. Will then run cleanupfn, save data and quit at the end of current point. 
+-Halt scan: press space bar and scan paused with MATLAB keyboard control returned.  
+
+ 
