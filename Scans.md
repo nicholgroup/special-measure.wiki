@@ -112,7 +112,10 @@ This is an optional field. If populated the procfn is capable of processing or a
 
 <a name="datafn"></a>
 ### datafn ##
-Like procfn, scan.loops(l).datafn is able to do simple processing on the data. Unlike the procfn, a datafn is only passed the data from the current loop iteration. This limits the datafn somewhat in functionality but makes it significantly faster.
+Like procfn, scan.loops(l).datafn is able to do simple processing on the data. The datafn doesn't return the data, so it can't be used to change the saved data, but it can be used, for instance, for plotting different than Special Measure performs, or triggering feedback cycles. 
+
+The format of how it is called is 
+`fncall(scandef(j).datafn, xtrans, data);`
 
 <a name="saveloop"></a>
 # saveloop #
@@ -221,6 +224,13 @@ Often this is used to store miscellaneous information about the experiment that 
        zerolen: [128x2 double]
        readout: [1 2.3500 1.5000]
 ```
+
+# What is saved #
+
+When you run smrun with a filename as the second argument, the data from the scan is saved along with scan, the configvals, configdata, and configch. 
+
+
+
 # Halting Scans #
 <a name="halt"></a>
 If you decide in the middle of a scan that you want to end the scan or pause it to get access to MATLAB again, you can do so cleanly by: 
