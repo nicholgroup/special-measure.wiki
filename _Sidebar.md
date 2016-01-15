@@ -34,4 +34,5 @@
       * [smadachandshake](smadachandshake)
   * Advanced Topics
     * [Writing Drivers](Writing Drivers)
+      * [Example of a Driver](Example of a Driver)
     * [Instrument Control](Instrument Control)
