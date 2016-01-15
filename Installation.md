@@ -6,7 +6,6 @@ After creating a local clone, (http://code.google.com/p/special-measure/source/c
 
 ```
 install-dir\sm
-install-dir\sm\procfn
 install-dir\sm\channels
 install-dir\sm GUI
 ```
