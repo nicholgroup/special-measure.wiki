@@ -23,3 +23,7 @@ The AWG was just turned on.  Harmless, ignore.
 "Sequence/Waveform loading error; E11203 - AWGC:RUN"
 ```
 No waveform defined for one of the channels.  Probably the AWG is not in sequence mode.
+
+# DAC Errors #
+Sometimes the DAC does not respond properly 
+a **smadacinit** should usually clear things up
