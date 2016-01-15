@@ -36,3 +36,4 @@
     * [Writing Drivers](Writing Drivers)
       * [Example of a Driver](Example of a Driver)
     * [Instrument Control](Instrument Control)
+    * [Error Messages](Error Messages)
