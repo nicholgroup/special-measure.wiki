@@ -32,6 +32,8 @@
     * Instrument Configuration 
       * [smadacinit](smadacinit)
       * [smadachandshake](smadachandshake)
+    * Instrument Drivers
+      * [smadacinit](smadacinit)
   * Advanced Topics
     * [Writing Drivers](Writing Drivers)
       * [Example of a Driver](Example of a Driver)
